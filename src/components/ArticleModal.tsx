@@ -11,7 +11,7 @@ import {
   ShareNetwork,
   GitBranch
 } from '@phosphor-icons/react';
-import { BlogPost } from '../data/portfolioData';
+import { type BlogPost, PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface ArticleModalProps {
   post: BlogPost | null;
@@ -196,8 +196,8 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ post, onClose }) => 
           <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-zinc-400">
             <div>
               <span>Author: </span>
-              <strong className="text-white">Harshith Vaddiparthy</strong>
-              <span className="text-zinc-500"> (CTO @ Kenzai · Forbes Council)</span>
+              <a rel="author" href={PORTFOLIO_DATA.personal.website} className="text-white underline">{PORTFOLIO_DATA.personal.name}</a>
+              <span className="text-zinc-400"> ({PORTFOLIO_DATA.personal.tagline})</span>
             </div>
             <a
               href="https://www.linkedin.com/in/harshith-vaddiparthy/"

@@ -13,7 +13,7 @@ import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const EducationSection: React.FC = () => {
   return (
-    <section id="training" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="training" className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Eyebrow & Header */}
       <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-4">
@@ -21,10 +21,11 @@ export const EducationSection: React.FC = () => {
           <span>Ecosystem Education & Training</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-5">
-          Applied AI Instruction & Masterclasses
+          AI workshops for business teams
         </h2>
         <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-          Through <strong className="text-white">Outskill</strong> cohorts and corporate enterprise engagements, I train software engineers, executives, and founders on turning bleeding-edge AI models into production-hardened systems.
+          In my workshops, teams compare supplier quotes, trace an invoice discrepancy and check a draft against its sources.
+          {' '}<a href={PORTFOLIO_DATA.personal.training} className="text-emerald-300 underline underline-offset-4">See corporate AI training formats.</a>
         </p>
       </div>
 
@@ -35,8 +36,8 @@ export const EducationSection: React.FC = () => {
             <UsersThree size={22} weight="bold" />
           </div>
           <div>
-            <div className="text-2xl font-bold font-mono text-white">10,000+</div>
-            <div className="text-xs text-zinc-400">Practitioners Instructed</div>
+            <div className="text-2xl font-bold font-mono text-white">Outskill</div>
+            <div className="text-xs text-zinc-400">Applied AI trainer</div>
           </div>
         </div>
 
@@ -45,8 +46,8 @@ export const EducationSection: React.FC = () => {
             <Lightbulb size={22} weight="bold" />
           </div>
           <div>
-            <div className="text-2xl font-bold font-mono text-white">11+ Cohorts</div>
-            <div className="text-xs text-zinc-400">AI Accelerator & Catalyst</div>
+            <div className="text-2xl font-bold font-mono text-white">Hands-on</div>
+            <div className="text-xs text-zinc-400">Practice files and exercises</div>
           </div>
         </div>
 
@@ -55,8 +56,8 @@ export const EducationSection: React.FC = () => {
             <Certificate size={22} weight="bold" />
           </div>
           <div>
-            <div className="text-2xl font-bold font-mono text-white">Enterprise</div>
-            <div className="text-xs text-zinc-400">Claude & MCP Partnerships</div>
+            <div className="text-2xl font-bold font-mono text-white">Worldwide</div>
+            <div className="text-xs text-zinc-400">In-person workshops</div>
           </div>
         </div>
       </div>

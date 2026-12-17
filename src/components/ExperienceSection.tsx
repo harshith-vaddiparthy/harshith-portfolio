@@ -25,7 +25,7 @@ export const ExperienceSection: React.FC = () => {
 
   const filterTabs: { label: string; value: FilterType }[] = [
     { label: 'All Milestones', value: 'all' },
-    { label: 'CTO & Leadership', value: 'executive' },
+    { label: 'Leadership', value: 'executive' },
     { label: 'Applied AI Training', value: 'instruction' },
     { label: 'Forbes & VentureBeat', value: 'writing' },
     { label: 'Growth & Ventures', value: 'growth' },
@@ -41,10 +41,11 @@ export const ExperienceSection: React.FC = () => {
           <span>Track Record & Leadership</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-5">
-          Executive Roles & Engineering Leadership
+          Product building, teaching and leadership
         </h2>
         <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-          From founding and scaling an AI analytics startup to acquisition in Palo Alto, to driving platform engineering as CTO at Kenzai, to publishing on Forbes and training 10,000+ AI practitioners.
+          I’m Principal at Harshith Ventures and an Applied AI Trainer at Outskill.
+          {' '}<a href="https://www.harshith.com/work" className="underline underline-offset-4 text-emerald-300">See my current work and teaching examples.</a>
         </p>
       </div>
 

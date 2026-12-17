@@ -10,7 +10,6 @@ import {
   Sparkle,
   PaperPlaneRight
 } from '@phosphor-icons/react';
-import confetti from 'canvas-confetti';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface ContactSectionProps {
@@ -19,13 +18,19 @@ interface ContactSectionProps {
 
 export const ContactSection: React.FC<ContactSectionProps> = () => {
   const [copied, setCopied] = useState<boolean>(false);
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [draftReady, setDraftReady] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
-    purpose: 'CTO Advisory',
+    purpose: 'AI consulting',
     message: '',
   });
+  const draft = [
+    'Hi Harshith,',
+    formState.message.trim(),
+    formState.name.trim() + '\n' + formState.email.trim(),
+  ].join('\n\n');
+  const mailto = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${encodeURIComponent(formState.purpose)}&body=${encodeURIComponent(draft)}`;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
@@ -35,21 +40,11 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formState.email.trim() || !formState.name.trim()) return;
-
-    // Trigger celebration confetti
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.8 },
-      colors: ['#10b981', '#6366f1', '#38bdf8', '#ffffff']
-    });
-
-    setSubmitted(true);
+    setDraftReady(true);
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="contact" className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Eyebrow */}
       <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-4">
@@ -57,10 +52,10 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
           <span>Connect & Collaborate</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-5">
-          Initiate a Conversation
+          Talk about your project
         </h2>
         <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-          Open for selective CTO advisory, keynote engagements, enterprise agent masterclasses, and frontier AI conversations.
+          {PORTFOLIO_DATA.personal.availability}
         </p>
       </div>
 
@@ -71,7 +66,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
             
             {/* Left Column: Direct channels */}
-            <div className="lg:col-span-2 flex flex-col justify-between">
+            <div className="min-w-0 lg:col-span-2 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold block mb-2">
                   Direct Channels
@@ -80,7 +75,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                   Reach Out Directly
                 </h3>
                 <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-6">
-                  Whether you are scaling an enterprise agentic pipeline, training your engineering organization, or looking for strategic perspectives on Forbes and VentureBeat topics.
+                  For a workshop, include the city and country, preferred dates, group size and the decision or task you want to work through.
                 </p>
 
                 {/* Email Chip with Copy button */}
@@ -88,7 +83,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                   <span className="text-[10px] font-mono uppercase text-zinc-500 block mb-1">
                     Primary Email:
                   </span>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm sm:text-base font-mono font-medium text-white">
                       {PORTFOLIO_DATA.personal.email}
                     </span>
@@ -137,57 +132,65 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
               <div className="pt-6 border-t border-white/5 mt-6">
                 <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-1">
                   <MapPin size={14} className="text-emerald-400" />
-                  <span>Greater Hyderabad & San Francisco Bay Area</span>
+                  <span>{PORTFOLIO_DATA.personal.location}</span>
                 </div>
                 <div className="text-[11px] text-zinc-500 font-mono">
-                  Active time zones: IST (UTC+5:30) & PST (UTC-8)
+                  <a href="https://www.harshith.com/meet" className="text-emerald-300 underline underline-offset-4">Book a call in your time zone</a>
                 </div>
               </div>
 
             </div>
 
-            {/* Right Column: Interactive Dispatcher Form */}
-            <div className="lg:col-span-3">
-              {submitted ? (
+            {/* The visitor sends the prepared draft from their own email app. */}
+            <div className="min-w-0 lg:col-span-3">
+              {draftReady ? (
                 <div className="h-full flex flex-col items-center justify-center text-center p-8 rounded-2xl bg-gradient-to-br from-emerald-950/20 to-black border border-emerald-500/30">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
                     <Check size={28} weight="bold" />
                   </div>
-                  <h4 className="text-xl font-bold text-white mb-2">Message Dispatched!</h4>
-                  <p className="text-xs sm:text-sm text-zinc-300 max-w-sm mb-6 leading-relaxed">
-                    Thank you for reaching out. A confirmation has been logged. You can also directly ping via email or LinkedIn for immediate coordination.
+                  <h4 role="status" className="text-xl font-bold text-white mb-2">Your email draft is ready</h4>
+                  <p className="text-xs sm:text-sm text-zinc-300 max-w-sm mb-4 leading-relaxed">
+                    Review it below, then open your email app and send it to {PORTFOLIO_DATA.personal.email}.
+                  </p>
+                  <p className="w-full text-left text-sm text-zinc-200 whitespace-pre-line [overflow-wrap:anywhere] mb-5">
+                    <strong>{formState.purpose}</strong>{'\n\n'}{draft}
                   </p>
                   <a
-                    href={`mailto:${PORTFOLIO_DATA.personal.email}?subject=Inquiry: ${encodeURIComponent(formState.purpose)}&body=Hi Harshith,%0D%0A%0D%0A${encodeURIComponent(formState.message)}%0D%0A%0D%0ABest regards,%0D%0A${encodeURIComponent(formState.name)}`}
+                    href={mailto}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-zinc-950 font-semibold text-xs hover:bg-zinc-200 transition-all shadow-md"
                   >
-                    <span>Launch in Default Mail App</span>
+                    <span>Open email app</span>
                     <ArrowUpRight size={14} weight="bold" />
                   </a>
+                  <button type="button" onClick={() => setDraftReady(false)} className="mt-3 p-2 text-sm underline underline-offset-4 cursor-pointer">Edit draft</button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                      <label htmlFor="inquiry-name" className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                         Your Name *
                       </label>
                       <input
+                        id="inquiry-name"
                         type="text"
                         required
+                        pattern=".*\S.*"
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        placeholder="e.g. Satya Nadella"
+                        autoComplete="name"
                         className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                      <label htmlFor="inquiry-email" className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                         Work Email *
                       </label>
                       <input
+                        id="inquiry-email"
                         type="email"
+                        autoComplete="email"
                         required
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
@@ -198,15 +201,19 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
-                      Collaboration Objective
+                    <label htmlFor="inquiry-purpose" className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                      What do you need?
                     </label>
                     <select
+                      id="inquiry-purpose"
                       value={formState.purpose}
                       onChange={(e) => setFormState({ ...formState, purpose: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500/50"
                     >
-                      <option value="CTO Advisory & AI Strategy" className="bg-[#0b0e17]">CTO Advisory & AI Strategy</option>
+                      <option className="bg-[#0b0e17]">AI consulting</option>
+                      <option className="bg-[#0b0e17]">Executive AI workshop</option>
+                      <option className="bg-[#0b0e17]">Corporate AI workshop</option>
+                      <option className="bg-[#0b0e17]">Finance AI workshop</option>
                       <option value="Outskill Masterclass / Corporate Cohort" className="bg-[#0b0e17]">Outskill Masterclass / Corporate Cohort</option>
                       <option value="Keynote Speaking & Panel" className="bg-[#0b0e17]">Keynote Speaking & Panel (Conferences / Events)</option>
                       <option value="Venture Syndicate & Angel Co-Investment" className="bg-[#0b0e17]">Venture Syndicate & Angel Co-Investment</option>
@@ -215,15 +222,21 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
+                    <label htmlFor="inquiry-message" className="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5">
                       Message Context
                     </label>
                     <textarea
+                      id="inquiry-message"
                       rows={4}
                       required
                       value={formState.message}
-                      onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      placeholder="Briefly describe your team's objective, timeline, or topic..."
+                      onChange={(e) => {
+                        e.target.setCustomValidity(e.target.value.trim() ? '' : 'Describe what you want to work on.');
+                        setFormState({ ...formState, message: e.target.value });
+                      }}
+                      placeholder={formState.purpose.endsWith('workshop')
+                        ? 'City, country, dates, team size and the task or decision…'
+                        : 'Briefly describe your team’s objective and timeline…'}
                       className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-xs sm:text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/50"
                     />
                   </div>
@@ -232,7 +245,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                     type="submit"
                     className="group relative w-full inline-flex items-center justify-center gap-3 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-bold text-xs sm:text-sm transition-all shadow-[0_4px_25px_-5px_rgba(16,185,129,0.5)] active:scale-[0.99] cursor-pointer"
                   >
-                    <span>Dispatch Inquiry</span>
+                    <span>Prepare email draft</span>
                     <span className="w-6 h-6 rounded-full bg-zinc-950 text-emerald-300 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <PaperPlaneRight size={13} weight="bold" />
                     </span>

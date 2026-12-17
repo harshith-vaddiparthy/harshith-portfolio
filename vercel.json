@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/Profile.pdf",
+      "destination": "https://www.harshith.com/work",
+      "permanent": false
+    }
+  ]
+}

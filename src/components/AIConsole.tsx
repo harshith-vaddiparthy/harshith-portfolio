@@ -7,6 +7,7 @@ import {
   Check,
   Cpu
 } from '@phosphor-icons/react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface PreSetQuestion {
   label: string;
@@ -16,9 +17,9 @@ interface PreSetQuestion {
 
 const PRESETS: PreSetQuestion[] = [
   {
-    label: "CTO @ Kenzai Intelligence",
-    query: "What is your primary architectural focus as CTO of Kenzai Intelligence?",
-    answer: "As Co-Founder & CTO at Kenzai Intelligence, I architect enterprise-grade autonomous agent systems designed for mission-critical operations such as supply chain orchestration and platform engineering. We leverage Model Context Protocol (MCP) servers, zero-trust sandbox boundaries for tool execution, and hybrid RAG retrieval (BM25 + vector embeddings) to deliver deterministic, auditable multi-agent workflows."
+    label: "AI consulting & products",
+    query: "What do you work on?",
+    answer: PORTFOLIO_DATA.personal.bio
   },
   {
     label: "AI Browser Security",
@@ -28,17 +29,17 @@ const PRESETS: PreSetQuestion[] = [
   {
     label: "Outskill Cohorts",
     query: "What is covered in your applied AI cohorts and masterclasses at Outskill?",
-    answer: "Over 10,000+ engineers, product managers, and executives have gone through our Outskill programs. We move beyond toy prompts to cover: production RAG with re-ranking, Google AI Studio, Dify pipelines, n8n autonomous event workflows, Model Context Protocol (MCP) integrations, voice agents, corporate Claude Mastery, and 'vibe coding' to rapidly prototype production-grade software."
+    answer: "I teach people to build and check AI workflows at Outskill. In one exercise, learners compare a proposed refund with an order, a customer message and a policy before writing a reply."
   },
   {
     label: "Startup Track Record & Exits",
     query: "What was the story with your previous startup ARTIFIN?",
-    answer: "I was the Founder & CEO of ARTIFIN based in Palo Alto, where we engineered a conversational AI intelligence dashboard for finance professionals. We built early domain-specific fine-tuning pipelines on SEC 10-K filings and earnings transcripts before being acquired in late 2023. I also invest selectively as an ecosystem angel, including Beehiiv's Series B community round."
+    answer: "I founded ARTIFIN.ai, a conversational financial analysis platform. We built a way to ask questions about filings and earnings calls. The company was acquired."
   },
   {
-    label: "Advisory & Speaking",
-    query: "Are you available for CTO advisory or keynote speaking?",
-    answer: "Yes! As an invited member of the Forbes Technology Council, I regularly speak at conferences (NFTNYC, ETHIndia) and advise seed to Series A founders on AI product architecture, latency mitigation, and enterprise go-to-market. Reach out directly at hi@harshith.com to coordinate."
+    label: "Workshops & speaking",
+    query: "Can you lead an executive workshop at our offsite?",
+    answer: PORTFOLIO_DATA.personal.availability + " Send the city, country, preferred dates, group size and the decision you need to make to " + PORTFOLIO_DATA.personal.email + "."
   }
 ];
 
@@ -81,21 +82,25 @@ export const AIConsole: React.FC = () => {
     // Match best response from knowledge base
     const lower = userText.toLowerCase();
     let best = PRESETS[0].answer;
-    if (lower.includes('security') || lower.includes('inject') || lower.includes('browser') || lower.includes('comet')) {
+    if (/workshop|offsite|travel|corporate training|advisory|contact|speak|hire/.test(lower)) {
+      best = PRESETS[4].answer;
+    } else if (/\b(kenzai|cto)\b/.test(lower)) {
+      best = 'I served as Co-Founder & CTO at Kenzai Intelligence from August to November 2026. ' + PORTFOLIO_DATA.personal.bio;
+    } else if (lower.includes('security') || lower.includes('inject') || lower.includes('browser') || lower.includes('comet')) {
       best = PRESETS[1].answer;
     } else if (lower.includes('outskill') || lower.includes('course') || lower.includes('train') || lower.includes('learn') || lower.includes('class')) {
       best = PRESETS[2].answer;
     } else if (lower.includes('artifin') || lower.includes('exit') || lower.includes('invest') || lower.includes('startup') || lower.includes('beehiiv')) {
       best = PRESETS[3].answer;
-    } else if (lower.includes('advisory') || lower.includes('contact') || lower.includes('speak') || lower.includes('forbes') || lower.includes('hire')) {
-      best = PRESETS[4].answer;
+    } else if (lower.includes('forbes')) {
+      best = "I’m a Forbes Technology Council member. You can find my writing and interviews at https://www.harshith.com/media.";
     }
 
     triggerTypewriter(best);
   };
 
   return (
-    <section className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto [overflow-wrap:anywhere]">
       {/* Eyebrow & Header */}
       <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono uppercase tracking-widest mb-4">
@@ -103,10 +108,10 @@ export const AIConsole: React.FC = () => {
           <span>Interactive Knowledge Grounding</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-5">
-          Harshith's Digital Architecture Twin
+          Questions about my work
         </h2>
         <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-          Query my specialized engineering persona for direct answers regarding our work at <strong className="text-white">Kenzai Intelligence</strong>, Forbes columns, security research, or Outskill courses.
+          Choose a question or type a topic. This demo matches your words to answers I’ve prepared.
         </p>
       </div>
 
@@ -182,7 +187,7 @@ export const AIConsole: React.FC = () => {
               type="text"
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
-              placeholder="Ask a question about Harshith's CTO experience, tech stack, or training..."
+              placeholder="Ask about an AI workshop, consulting or teaching…"
               disabled={isTyping}
               className="w-full pl-4 pr-12 py-3 rounded-xl bg-black/50 border border-white/10 text-xs sm:text-sm font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all"
             />

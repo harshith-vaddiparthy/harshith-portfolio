@@ -49,19 +49,21 @@ export interface MetricStat {
 export const PORTFOLIO_DATA = {
   personal: {
     name: "Harshith Vaddiparthy",
-    tagline: "Co-Founder & CTO @ Kenzai Intelligence · Forbes Technology Council · AI Systems Architect",
-    bio: "I design and scale autonomous agent architectures, enterprise AI platforms, and practical LLM systems. As Co-Founder & CTO at Kenzai Intelligence, I lead engineering for domain-specific agentic workflows. As an applied AI trainer at Outskill, I've taught 10,000+ engineers, product managers, and founders how to transition from brittle prompt engineering to hardened production agents.",
-    location: "Greater Hyderabad Area & San Francisco",
+    tagline: "AI Consultant & Product Builder",
+    bio: "I build AI products at Harshith Ventures and teach applied AI at Outskill. I help teams choose a pilot, test it on real work and decide which steps need human review.",
+    location: "Hyderabad, India",
     email: "hi@harshith.com",
     linkedin: "https://www.linkedin.com/in/harshith-vaddiparthy/",
-    website: "https://harshith.com",
-    availability: "Available for select CTO advisory, keynote speaking & enterprise workshops",
+    website: "https://www.harshith.com/",
+    executive: "https://www.harshith.com/consulting/executive-ai-workshop",
+    training: "https://www.harshith.com/consulting/corporate-ai-training",
+    availability: "I consult remotely and lead in-person AI workshops worldwide. The host covers my travel and accommodation.",
   },
 
   stats: [
-    { label: "Engineers & Leaders Trained", value: "10,000+", detail: "Across Outskill cohorts & corporate masterclasses" },
-    { label: "Executive Councils", value: "Forbes", detail: "Technology Council invited member & columnist" },
-    { label: "Published Dives", value: "VentureBeat", detail: "Deep technical features on AI security & infrastructure" },
+    { label: "Teaching", value: "Outskill", detail: "Applied AI training and workshops" },
+    { label: "Membership", value: "Forbes", detail: "Technology Council member" },
+    { label: "Contributor", value: "VentureBeat", detail: "Writing on AI and software engineering" },
     { label: "Previous Startup Exit", value: "Acquired", detail: "ARTIFIN — Conversational AI for Finance" },
     { label: "Ecosystem Angel", value: "Series B", detail: "Community round investor in Beehiiv" },
   ] as MetricStat[],
@@ -91,43 +93,40 @@ export const PORTFOLIO_DATA = {
 
   experiences: [
     {
+      id: "harshith-ventures",
+      role: "Principal",
+      company: "Harshith Ventures",
+      period: "2025 – Present",
+      location: "Hyderabad, India",
+      type: "executive",
+      badge: "Current work",
+      summary: "I build AI products, back early-stage companies and help founders decide what to build first.",
+      highlights: [
+        "Work with founders to define a first product and a way to test it.",
+        "Build AI tools for recurring tasks and review the results with the people who use them."
+      ],
+      tags: ["Product building", "Founder advisory", "Early-stage investing"]
+    },
+    {
       id: "kenzai",
       role: "Co-Founder & CTO",
       company: "Kenzai Intelligence Inc.",
-      period: "August 2026 – Present",
+      period: "August 2026 – November 2026",
       location: "San Francisco / Remote",
       type: "executive",
-      badge: "Current Leadership",
-      summary: "Leading technical strategy, architecture, and engineering for autonomous agentic workflows tailored for complex enterprise operations.",
+      badge: "Past role",
+      summary: "I led development of AI products, internal tools and workflows during my four months at Kenzai Intelligence.",
       highlights: [
-        "Architecting distributed agent execution loops with hardened tool sandbox isolation and deterministic verification passes.",
-        "Engineering high-throughput RAG systems with hybrid vector-BM25 retrieval and dynamic metadata re-ranking.",
-        "Built resilient MCP (Model Context Protocol) server pipelines connecting enterprise ERPs with LLM reasoning agents.",
-        "Directing cross-functional teams spanning machine learning infrastructure, backend platform, and developer tooling."
+        "Worked on the decision intelligence platform and AI co-workers.",
+        "Helped teams translate operational needs into systems they could maintain."
       ],
-      tags: ["Agentic AI", "MCP", "Distributed Systems", "Enterprise Architecture", "Python", "TypeScript"]
-    },
-    {
-      id: "harshith-ventures",
-      role: "Founder & Principal",
-      company: "Harshith Ventures",
-      period: "October 2025 – Present",
-      location: "Hyderabad / Remote",
-      type: "investment",
-      badge: "Venture & Advisory",
-      summary: "Advising seed-to-Series A AI startups on product velocity, agentic harness design, and go-to-market distribution.",
-      highlights: [
-        "Syndicating early-stage investments in AI infrastructure, developer tooling, and modern creator platforms.",
-        "Advising portfolio companies on mitigating LLM latency, avoiding context exhaustion, and building defensible system moats.",
-        "Assisting founders with enterprise pilot conversion and strategic tech alliances."
-      ],
-      tags: ["Venture Capital", "Startup Advisory", "AI Infrastructure", "GTM"]
+      tags: ["AI platforms", "Product engineering", "Workflow automation"]
     },
     {
       id: "outskill-trainer",
       role: "Applied AI Trainer & Program Instructor",
       company: "Outskill",
-      period: "June 2026 – Present",
+      period: "May 2026 – Present",
       location: "Remote / Hybrid",
       type: "instruction",
       badge: "Instruction",
@@ -192,7 +191,7 @@ export const PORTFOLIO_DATA = {
       id: "loopfour",
       role: "Head of Growth & Podcast Co-Host",
       company: "loopfour",
-      period: "September 2024 – July 2026",
+      period: "September 2024 – June 2026",
       location: "San Francisco, CA",
       type: "growth",
       badge: "Growth & Media",
@@ -222,11 +221,11 @@ export const PORTFOLIO_DATA = {
       id: "artifin",
       role: "Former Founder & CEO [Acquired]",
       company: "ARTIFIN",
-      period: "March 2023 – December 2023",
+      period: "March 2023 – January 2024",
       location: "Palo Alto, CA",
       type: "executive",
       badge: "Startup Exit",
-      summary: "Founded and built a conversational AI intelligence dashboard designed specifically for finance professionals. Acquired in late 2023.",
+      summary: "I founded ARTIFIN.ai and built a conversational dashboard for financial analysis. Oaysys Ventures acquired the company in 2024.",
       highlights: [
         "Engineered real-time financial document ingestion and question-answering with verifiable citations.",
         "Built early custom LLM fine-tuning pipelines on earnings call transcripts and 10-K filings.",
@@ -236,9 +235,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "metaschool",
-      role: "Marketing Manager [Sequoia Surge 07]",
+      role: "Content & Events Lead",
       company: "Metaschool",
-      period: "February 2024 – May 2024",
+      period: "March 2023 – September 2023",
       location: "Singapore / Remote",
       type: "growth",
       summary: "Developed global developer content strategy for a Sequoia Surge-backed web3 learning platform.",

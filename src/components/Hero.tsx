@@ -38,18 +38,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreArchitecture
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-8 shadow-inner hover:border-emerald-500/30 transition-colors">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-300">
-            Co-Founder & CTO @ Kenzai Intelligence · Forbes Technology Council
+            Engineering demo · 2026
           </span>
         </div>
 
         {/* Massive Headline */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.035em] text-white leading-[1.08] mb-7">
-          Architecting <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-indigo-300">Agentic Systems</span> at Enterprise Scale.
+          <a href={PORTFOLIO_DATA.personal.website}>{PORTFOLIO_DATA.personal.name}</a>
+          <span className="block mt-4 text-2xl sm:text-4xl lg:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-indigo-300">{PORTFOLIO_DATA.personal.tagline}</span>
         </h1>
 
         {/* Narrative Subtitle */}
         <p className="text-base sm:text-lg md:text-xl text-zinc-300/90 font-normal leading-relaxed max-w-3xl mb-10">
-          I bridge frontier LLM capabilities with hardened production execution—engineering autonomous multi-agent pipelines at <strong className="text-white font-medium">Kenzai</strong>, analyzing AI security for <strong className="text-white font-medium">VentureBeat</strong> & <strong className="text-white font-medium">Forbes</strong>, and training over <strong className="text-emerald-300 font-medium font-mono">10,000+</strong> practitioners across <strong className="text-white font-medium">Outskill</strong> cohorts.
+          {PORTFOLIO_DATA.personal.bio}
+          <span className="block mt-4">{PORTFOLIO_DATA.personal.availability}</span>
         </p>
 
         {/* Action CTAs */}
@@ -58,18 +60,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreArchitecture
             onClick={onExploreArchitecture}
             className="group relative inline-flex items-center gap-3 pl-5 pr-2 py-2.5 rounded-full bg-emerald-400 text-zinc-950 font-semibold text-sm shadow-[0_10px_30px_-10px_rgba(16,185,129,0.5)] hover:bg-emerald-300 active:scale-[0.98] transition-all cursor-pointer"
           >
-            <span>Explore Agent Architecture Lab</span>
+            <span>Explore the agent lab</span>
             <span className="flex items-center justify-center w-7 h-7 rounded-full bg-zinc-950 text-emerald-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300">
               <ArrowUpRight size={14} weight="bold" />
             </span>
           </button>
 
           <a
-            href="#blog"
+            href={PORTFOLIO_DATA.personal.executive}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 hover:border-white/20 text-zinc-200 hover:text-white text-sm font-medium transition-all"
           >
             <Article size={16} className="text-indigo-400" />
-            <span>Read Engineering Dives</span>
+            <span>Executive AI workshops</span>
           </a>
 
           <button
@@ -82,19 +84,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreArchitecture
       </div>
 
       {/* Asymmetric Bento Proof Strip (Double-Bezel Architecture) */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 min-[375px]:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 max-w-5xl mx-auto">
         {PORTFOLIO_DATA.stats.map((stat, idx) => (
           <div
             key={stat.label}
             className={`bezel-outer p-1 rounded-2xl sm:rounded-3xl transition-transform duration-300 hover:-translate-y-1 ${
-              idx === 0 ? 'col-span-2 md:col-span-1' : ''
+              idx === 0 ? 'min-[375px]:col-span-2 lg:col-span-1' : ''
             }`}
           >
             <div className="bezel-inner h-full p-4 sm:p-5 rounded-[calc(1rem)] sm:rounded-[calc(1.5rem-0.25rem)] flex flex-col justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
                 {stat.label}
               </span>
-              <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white my-1 font-mono">
+              <div className="text-lg sm:text-2xl lg:text-xl font-extrabold tracking-tight text-white my-1 font-mono">
                 {stat.value}
               </div>
               <p className="text-[11px] text-zinc-400 leading-tight">
