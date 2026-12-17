@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
                 {PORTFOLIO_DATA.personal.name}
               </span>
               <span className="text-[11px] text-zinc-400">
-                Co-Founder & CTO @ Kenzai Intelligence · Forbes Technology Council
+                {PORTFOLIO_DATA.personal.tagline}
               </span>
             </div>
           </div>
@@ -43,12 +43,11 @@ export const Footer: React.FC = () => {
             <a href="#contact" className="hover:text-white transition-colors">Contact</a>
             
             <a
-              href="/Profile.pdf"
-              download="Harshith_Vaddiparthy_Profile.pdf"
+              href={PORTFOLIO_DATA.personal.website}
               className="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
             >
               <FileText size={14} />
-              <span>Resume PDF</span>
+              <span>Current profile</span>
             </a>
           </div>
         </div>

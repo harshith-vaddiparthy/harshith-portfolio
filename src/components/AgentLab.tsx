@@ -213,7 +213,7 @@ export const AgentLab: React.FC = () => {
   }, [activeScenarioId]);
 
   return (
-    <section id="architecture" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="architecture" className="w-full py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto [overflow-wrap:anywhere]">
       {/* Section Header */}
       <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-mono uppercase tracking-widest mb-4">
@@ -276,7 +276,7 @@ export const AgentLab: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 w-full md:w-auto justify-end">
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto justify-end">
               <button
                 onClick={handleReset}
                 disabled={isRunning || currentStageIdx === -1}

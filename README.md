@@ -1,4 +1,4 @@
-# Harshith Vaddiparthy — Engineering Portfolio & Architecture Hub
+# Harshith Vaddiparthy — Engineering demo, 2026
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
 [![React 19](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev)
@@ -6,7 +6,11 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06b6d4.svg)](https://tailwindcss.com)
 [![Phosphor Icons](https://img.shields.io/badge/Icons-Phosphor-indigo.svg)](https://phosphoricons.com)
 
-> Personal portfolio, interactive multi-agent architecture laboratory, and technical engineering publication hub of **Harshith Vaddiparthy** — Co-Founder & CTO at **Kenzai Intelligence**, **Forbes Technology Council** member, VentureBeat contributor, and Applied AI Trainer.
+I’m [Harshith Vaddiparthy](https://www.harshith.com/), an AI consultant and product builder. I’m Principal at [Harshith Ventures](https://harshith.vc/) and teach applied AI at Outskill. This repository is a 2026 demonstration of an agent simulator and a technical portfolio.
+
+I lead [corporate AI workshops](https://www.harshith.com/consulting/corporate-ai-training) and [executive AI workshops](https://www.harshith.com/consulting/executive-ai-workshop) in person worldwide. The host covers my travel and accommodation.
+
+My [current work and role dates](https://www.harshith.com/work) supersede the archived profile PDFs in this repository. I served as Co-Founder & CTO of Kenzai Intelligence from August to November 2026.
 
 ---
 
@@ -15,8 +19,8 @@
 - **Interactive Agent Architecture Lab**: A live simulator showcasing enterprise multi-agent coordination, zero-trust DOM boundaries, and Model Context Protocol (MCP) server execution.
 - **Engineering Blog & Technical Dives**: Three deep-dive articles authored with evidence classification (`Production Benchmark`, `Security Exploit & Fix`, `Architectural Blueprint`), runnable code snippets, ASCII architecture diagrams, and published trade-offs ledgers.
 - **Leadership & Track Record**: Concentric double-bezel cards filtering roles across Executive & CTO, Instruction & Training, Press & Council, Growth, and Angel Investments (e.g. Beehiiv Series B).
-- **Outskill AI Education Showcase**: Curriculum and telemetry covering 10,000+ engineers trained across Claude Mastery, Google AI Studio, n8n, Dify, and Vibe Coding.
-- **Interactive AI Twin Console**: Interactive terminal allowing visitors to query Harshith's engineering persona in real time.
+- **Applied AI training** covers exercises with Claude, Google AI Studio, n8n and Dify.
+- **Interactive console** matches questions about products, teaching and workshops to a set of written answers.
 - **Design System**: Double-Bezel hardware architecture, bespoke radial mesh lighting, and accessible responsive layouts adhering to modern anti-slop frontend guidelines.
 
 ---
@@ -27,7 +31,6 @@
 - **UI Framework**: [React 19](https://react.dev) + TypeScript
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
 - **Iconography**: [@phosphor-icons/react](https://phosphoricons.com)
-- **Interactive FX**: Canvas Confetti
 
 ---
 

@@ -11,6 +11,7 @@ import {
   LinkedinLogo,
   FileText
 } from '@phosphor-icons/react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 interface NavbarProps {
   onOpenContact: () => void;
@@ -30,8 +31,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
   const navLinks = [
     { name: 'Experience', href: '#experience', icon: Briefcase },
-    { name: 'Architecture Lab', href: '#architecture', icon: Cpu },
-    { name: 'Engineering Blog', href: '#blog', icon: Article },
+    { name: 'Agent lab', href: '#architecture', icon: Cpu },
+    { name: 'Writing', href: '#blog', icon: Article },
     { name: 'AI Training', href: '#training', icon: GraduationCap },
   ];
 
@@ -56,13 +57,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
                 Harshith Vaddiparthy
               </span>
               <span className="text-[10px] font-mono text-zinc-400 tracking-tight">
-                CTO @ Kenzai · Forbes Council
+                {PORTFOLIO_DATA.personal.tagline}
               </span>
             </div>
           </a>
 
           {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-1 bg-white/[0.03] p-1 rounded-full border border-white/5">
+          <div className="hidden lg:flex items-center gap-1 bg-white/[0.03] p-1 rounded-full border border-white/5">
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (
@@ -91,20 +92,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             </a>
 
             <a
-              href="/Profile.pdf"
-              download="Harshith_Vaddiparthy_Profile.pdf"
+              href={PORTFOLIO_DATA.personal.website}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-zinc-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all"
             >
               <FileText size={14} className="text-emerald-400" />
-              <span>Resume</span>
+              <span>Profile</span>
             </a>
 
             {/* Button-in-Button Primary CTA */}
             <button
-              onClick={onOpenContact}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenContact();
+              }}
               className="group relative inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-gradient-to-r from-zinc-100 to-zinc-200 text-zinc-950 font-medium text-xs shadow-lg hover:shadow-indigo-500/10 active:scale-[0.98] transition-all cursor-pointer"
             >
-              <span className="font-semibold tracking-tight">Initiate Contact</span>
+              <span className="font-semibold tracking-tight">Contact</span>
               <span className="flex items-center justify-center w-6 h-6 rounded-full bg-black/10 text-zinc-900 group-hover:bg-black/15 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight size={13} weight="bold" />
               </span>
@@ -114,7 +117,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation"
-              className="md:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10 text-zinc-200 hover:text-white"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10 text-zinc-200 hover:text-white"
             >
               {mobileMenuOpen ? <X size={18} /> : <List size={18} />}
             </button>
@@ -124,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden bg-black/80 backdrop-blur-2xl flex flex-col pt-24 px-6 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-40 lg:hidden overflow-y-auto bg-black/80 backdrop-blur-2xl flex flex-col pt-24 pb-6 px-6 animate-in fade-in duration-200">
           <div className="flex flex-col gap-3">
             <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 px-3">
               Navigation
@@ -149,12 +153,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
 
             <div className="pt-4 flex flex-col gap-2">
               <a
-                href="/Profile.pdf"
-                download="Harshith_Vaddiparthy_Profile.pdf"
+                href={PORTFOLIO_DATA.personal.website}
                 className="flex items-center justify-center gap-2 p-3 rounded-2xl bg-white/5 border border-white/10 text-sm font-mono text-zinc-300"
               >
                 <FileText size={16} className="text-emerald-400" />
-                <span>Download Executive Profile PDF</span>
+                <span>View my current profile</span>
               </a>
 
               <a
