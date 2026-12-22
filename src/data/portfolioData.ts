@@ -51,7 +51,7 @@ export const PORTFOLIO_DATA = {
     name: "Harshith Vaddiparthy",
     tagline: "AI Consultant & Product Builder",
     bio: "I build AI products at Harshith Ventures and teach applied AI at Outskill. I help teams choose a pilot, test it on real work and decide which steps need human review.",
-    location: "Hyderabad, India",
+    location: "United States",
     email: "hi@harshith.com",
     linkedin: "https://www.linkedin.com/in/harshith-vaddiparthy/",
     website: "https://www.harshith.com/",
@@ -62,7 +62,7 @@ export const PORTFOLIO_DATA = {
 
   stats: [
     { label: "Teaching", value: "Outskill", detail: "Applied AI training and workshops" },
-    { label: "Membership", value: "Forbes", detail: "Technology Council member" },
+    { label: "Past membership", value: "Forbes", detail: "Technology Council" },
     { label: "Contributor", value: "VentureBeat", detail: "Writing on AI and software engineering" },
     { label: "Previous Startup Exit", value: "Acquired", detail: "ARTIFIN — Conversational AI for Finance" },
     { label: "Ecosystem Angel", value: "Series B", detail: "Community round investor in Beehiiv" },
@@ -97,7 +97,7 @@ export const PORTFOLIO_DATA = {
       role: "Principal",
       company: "Harshith Ventures",
       period: "2025 – Present",
-      location: "Hyderabad, India",
+      location: "United States",
       type: "executive",
       badge: "Current work",
       summary: "I build AI products, back early-stage companies and help founders decide what to build first.",
@@ -157,17 +157,17 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: "forbes",
-      role: "Council Member & Author",
+      role: "Former Council Member & Author",
       company: "Forbes Technology Council",
-      period: "August 2025 – Present",
+      period: "Joined August 2025",
       location: "Executive Community",
       type: "writing",
       badge: "Executive Council",
-      summary: "Invited member contributing expert articles on AI/ML enterprise adoption, developer tools, and growth engineering.",
+      summary: "Contributed articles on AI/ML enterprise adoption, developer tools, and growth engineering.",
       highlights: [
-        "Publishing bylined articles on Forbes.com, sharing architectural perspectives with C-suite technology decision-makers.",
-        "Participating in executive roundtable debates with leaders from Google, Amazon, Microsoft, IBM, Salesforce, and Adobe.",
-        "Providing guidance on total cost of ownership (TCO) for local SLMs vs cloud frontier models."
+        "Published bylined articles on Forbes.com, sharing architectural perspectives with C-suite technology decision-makers.",
+        "Participated in executive roundtable debates with leaders from Google, Amazon, Microsoft, IBM, Salesforce, and Adobe.",
+        "Provided guidance on total cost of ownership (TCO) for local SLMs vs cloud frontier models."
       ],
       tags: ["Forbes Tech Council", "Executive Strategy", "AI Governance", "C-Suite Advisory"]
     },
