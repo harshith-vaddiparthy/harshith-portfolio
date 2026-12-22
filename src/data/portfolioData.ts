@@ -50,7 +50,7 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: "Harshith Vaddiparthy",
     tagline: "AI Consultant & Product Builder",
-    bio: "I build AI products at Harshith Ventures and teach applied AI at Outskill. I help teams choose a pilot, test it on real work and decide which steps need human review.",
+    bio: "I operate from the United States, build AI products at Harshith Ventures and teach applied AI at Outskill. I help teams choose a pilot, test it on real work and decide which steps need human review.",
     location: "United States",
     email: "hi@harshith.com",
     linkedin: "https://www.linkedin.com/in/harshith-vaddiparthy/",

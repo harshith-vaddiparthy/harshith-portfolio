@@ -93,7 +93,7 @@ export const AIConsole: React.FC = () => {
     } else if (lower.includes('artifin') || lower.includes('exit') || lower.includes('invest') || lower.includes('startup') || lower.includes('beehiiv')) {
       best = PRESETS[3].answer;
     } else if (lower.includes('forbes')) {
-      best = "I’m a Forbes Technology Council member. You can find my writing and interviews at https://www.harshith.com/media.";
+      best = "I’m a former Forbes Technology Council member. You can find my writing and interviews at https://www.harshith.com/media.";
     }
 
     triggerTypewriter(best);
